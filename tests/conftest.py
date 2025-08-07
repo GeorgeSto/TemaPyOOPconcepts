@@ -1,0 +1,11 @@
+import sys
+import os
+import pytest
+from fastapi.testclient import TestClient
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from main import app
+
+# creaza un client pentru a testa
+@pytest.fixture
+def client():
+    return TestClient(app)
